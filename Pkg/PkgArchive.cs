@@ -178,7 +178,7 @@ namespace TRpkgTools
                     bestIndex = k;
                 }
             }
-            if (bestHits >= 3)
+            if (bestHits >= 1)
                 return KeyProfiles.All[bestIndex];
             if (!anyAes)
                 return KeyProfiles.Plain2012;

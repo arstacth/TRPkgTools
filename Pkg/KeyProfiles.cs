@@ -18,6 +18,7 @@ namespace TRpkgTools
         public static readonly string[] Signatures = { "ACAC35E5-4B7", "ACAC3E55-4B7" };
 
         public static readonly KeySet[] All = Build(
+            Ascii("2027KR", "557442BF22174D3FBA6E5196E9AD675D"),
             Ascii("2026TH", "B211FAB3FCCE4C07A7FA6EF9CD93959B"),
             Ascii("2026KR", "CECA72E7ACDB485C8DF0AC16A2EA6D92"),
             Ascii("2026HK", "B7E392F1A0D84B6C9E25F71D3A8C6B4E"),

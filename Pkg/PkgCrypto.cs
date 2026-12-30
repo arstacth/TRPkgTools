@@ -66,9 +66,49 @@ namespace TRpkgTools
                 return 90;
             if (data[0] == (byte)'D' && data[1] == (byte)'D' && data[2] == (byte)'S' && data[3] == (byte)' ')
                 return 90;
+            if (ContainsAscii(data, "type =") || ContainsAscii(data, "Number ="))
+                return 95;
             if (LooksLikeMarkup(data) || LooksLikeTextScript(data))
                 return 80;
+            if (LooksLikeKrScript(data))
+                return 85;
             return 0;
+        }
+
+        static bool ContainsAscii(byte[] data, string needle)
+        {
+            int n = data.Length < 512 ? data.Length : 512;
+            int m = needle.Length;
+            if (m == 0 || n < m)
+                return false;
+            for (int i = 0; i + m <= n; i++)
+            {
+                int j = 0;
+                for (; j < m; j++)
+                {
+                    if (data[i + j] != (byte)needle[j])
+                        break;
+                }
+                if (j == m)
+                    return true;
+            }
+            return false;
+        }
+
+        static bool LooksLikeKrScript(byte[] data)
+        {
+            byte c = data[0];
+            if (c != (byte)'#' && c != (byte)'{')
+                return false;
+            int m = data.Length < 64 ? data.Length : 64;
+            int good = 0;
+            for (int i = 0; i < m; i++)
+            {
+                byte b = data[i];
+                if (b == 9 || b == 10 || b == 13 || (b >= 32 && b < 127) || b >= 0xA1)
+                    good++;
+            }
+            return good >= m * 3 / 4;
         }
 
         static bool IsNameChar(byte b)
